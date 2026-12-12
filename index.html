@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karsa Studio | Jasa Website untuk UMKM & Bisnis</title>
+  <meta name="description" content="Karsa Studio membuat landing page, company profile, toko online, dan sistem web yang rapi, cepat, dan membantu bisnis bertumbuh." />
+  <meta property="og:title" content="Karsa Studio | Jasa Website untuk UMKM & Bisnis" />
+  <meta property="og:description" content="Website yang lahir dari niat membantu bisnismu tumbuh." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect x='2' y='2' width='56' height='56' rx='14' fill='%231e2a5a'/%3E%3Cpath d='M20 14 V46' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M42 14 L26 30 L42 46' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='45' cy='30' r='4.5' fill='%23f2a516'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --navy: #1e2a5a;
+      --navy-2: #2a3a78;
+      --navy-dark: #141c3d;
+      --gold: #f2a516;
+      --gold-soft: #fff3d9;
+      --cream: #f7f5ef;
+      --white: #ffffff;
+      --text: #1a2340;
+      --muted: #5d6478;
+      --border: #e6e2d6;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247, 245, 239, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-text { line-height: 1; }
+    .brand-text b { display: block; font-size: 1.3rem; color: var(--navy); letter-spacing: -.01em; }
+    .brand-text span { font-size: .62rem; letter-spacing: .35em; color: var(--muted); }
+    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: .95rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-links .nav-cta { background: var(--navy); color: #fff; padding: 9px 18px; border-radius: 10px; font-weight: 600; }
+    .nav-links .nav-cta:hover { color: #fff; background: var(--navy-2); }
+
+    /* Buttons */
+    .btn { display: inline-block; padding: 13px 26px; border-radius: 12px; font-weight: 600; font-size: .95rem; transition: transform .15s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-2); }
+    .btn-gold { background: var(--gold); color: var(--navy-dark); }
+    .btn-ghost { border: 1.5px solid var(--navy); color: var(--navy); }
+    .btn-ghost-light { border: 1.5px solid rgba(255,255,255,.4); color: #fff; }
+
+    /* Hero */
+    .hero { padding: 100px 0 90px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ""; position: absolute; right: -120px; top: 40px; width: 460px; height: 460px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(242,165,22,.22), transparent 65%); pointer-events: none;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: .85rem;
+      background: var(--gold-soft); color: #8a5a00; border: 1px solid #f5d796; margin-bottom: 24px; font-weight: 600;
+    }
+    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.12; margin-bottom: 22px; color: var(--navy-dark); letter-spacing: -.02em; max-width: 780px; }
+    .hero h1 .hl { color: var(--navy-2); position: relative; white-space: nowrap; }
+    .hero h1 .hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 10px; background: var(--gold); opacity: .35; z-index: -1; border-radius: 4px; }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 620px; margin-bottom: 34px; }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stats { display: flex; gap: 40px; margin-top: 54px; flex-wrap: wrap; }
+    .hero-stats div b { display: block; font-size: 1.6rem; color: var(--navy); }
+    .hero-stats div span { font-size: .88rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 86px 0; }
+    section.white { background: var(--white); }
+    section.navy { background: var(--navy); color: #fff; }
+    .section-label { color: #b67a00; font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+    .navy .section-label { color: var(--gold); }
+    .section-title { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin: 8px 0 14px; color: var(--navy-dark); letter-spacing: -.01em; }
+    .navy .section-title { color: #fff; }
+    .section-sub { color: var(--muted); max-width: 640px; margin-bottom: 46px; }
+    .navy .section-sub { color: #c4cae0; }
+
+    .grid { display: grid; gap: 22px; }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    #proyek .grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    @media (min-width: 900px) { #proyek .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    .project-links { flex-wrap: wrap; }
+    .price-guide { display: none; text-align: center; color: var(--muted); font-size: .9rem; margin: -18px 0 26px; }
+    html[lang="en"] .price-guide { display: block; }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(30,42,90,.07); }
+    section.white .card { background: var(--cream); }
+    .card .icon { width: 46px; height: 46px; border-radius: 12px; background: var(--navy); color: var(--gold); display: grid; place-items: center; font-size: 1.3rem; margin-bottom: 16px; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--navy-dark); }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .card ul { color: var(--muted); font-size: .92rem; margin-top: 12px; padding-left: 18px; }
+
+    /* Projects */
+    .project-thumb { height: 190px; border-radius: 12px; margin-bottom: 18px; overflow: hidden; background: #e9e6dc; }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s; }
+    .card:hover .project-thumb img { transform: scale(1.04); }
+    .concept { display: inline-block; font-size: .75rem; font-weight: 600; color: #8a5a00; background: var(--gold-soft); padding: 3px 9px; border-radius: 6px; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+    .tag { font-size: .76rem; padding: 4px 10px; border-radius: 6px; background: #eef0f8; color: var(--navy-2); font-weight: 500; }
+    .project-links { display: flex; gap: 16px; font-size: .9rem; font-weight: 600; }
+    .project-links a { color: var(--navy-2); }
+    .project-links a:hover { color: #b67a00; }
+
+    /* Pricing */
+    .price-card { position: relative; display: flex; flex-direction: column; }
+    .price-card.featured { border: 2px solid var(--gold); box-shadow: 0 14px 40px rgba(242,165,22,.15); }
+    .price-card .ribbon { position: absolute; top: -13px; left: 28px; background: var(--gold); color: var(--navy-dark); font-size: .75rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+    .price { font-size: 2rem; font-weight: 800; color: var(--navy); margin: 6px 0 4px; letter-spacing: -.02em; }
+    .price small { font-size: .85rem; color: var(--muted); font-weight: 500; }
+    .price-card ul { list-style: none; padding: 0; margin: 18px 0 24px; flex: 1; }
+    .price-card li { padding: 6px 0 6px 26px; position: relative; color: var(--text); font-size: .93rem; }
+    .price-card li::before { content: "✓"; position: absolute; left: 0; color: #b67a00; font-weight: 700; }
+    .price-card .btn { text-align: center; }
+    .price-note { margin-top: 30px; text-align: center; color: var(--muted); font-size: .95rem; }
+    .price-note b { color: var(--navy); }
+
+    /* Process (navy section) */
+    .navy .card { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.12); }
+    .navy .card:hover { border-color: var(--gold); box-shadow: none; }
+    .navy .card h3 { color: #fff; }
+    .navy .card p { color: #c4cae0; }
+    .step-num { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--navy-dark); font-weight: 800; margin-bottom: 14px; }
+
+    /* Skills */
+    .skill-group h4 { font-size: 1rem; margin-bottom: 12px; color: var(--navy-dark); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-list span { padding: 6px 12px; border-radius: 8px; font-size: .86rem; background: var(--white); border: 1px solid var(--border); }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 54px; align-items: center; }
+    .avatar { aspect-ratio: 4 / 5; border-radius: 24px; background: var(--navy); display: grid; place-items: center; color: #c4cae0; overflow: hidden; position: relative; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .lang-btn { border: 1.5px solid var(--border); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: .8rem; color: var(--navy); background: #fff; cursor: pointer; }
+    .avatar::after { content: ""; position: absolute; width: 70px; height: 70px; border-radius: 50%; background: var(--gold); right: -18px; bottom: -18px; }
+    .about p { color: var(--muted); margin-bottom: 16px; }
+    .about strong { color: var(--navy-dark); }
+    .quote { border-left: 4px solid var(--gold); padding: 6px 0 6px 18px; font-style: italic; color: var(--navy) !important; font-size: 1.05rem; }
+
+    /* Contact */
+    .contact-box { text-align: center; background: var(--navy); color: #fff; border-radius: 24px; padding: 64px 30px; position: relative; overflow: hidden; }
+    .contact-box::before { content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(242,165,22,.3), transparent 70%); left: -80px; top: -120px; }
+    .contact-box .section-title { color: #fff; position: relative; }
+    .contact-box p { color: #c4cae0; max-width: 540px; margin: 0 auto 30px; position: relative; }
+    .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; position: relative; }
+
+    footer { padding: 34px 0; color: var(--muted); font-size: .86rem; border-top: 1px solid var(--border); }
+    footer .container { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 820px) {
+      .nav-links li:not(:last-child):not(:nth-last-child(2)) { display: none; }
+      .about { grid-template-columns: 1fr; }
+      .avatar { max-width: 280px; }
+      .hero { padding: 70px 0 60px; }
+      .hero-stats { gap: 26px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="#" class="brand" aria-label="Karsa Studio">
+        <svg width="40" height="40" viewBox="0 0 60 60" aria-hidden="true">
+          <rect x="2" y="2" width="56" height="56" rx="14" fill="#1e2a5a"/>
+          <path d="M20 14 V46" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+          <path d="M42 14 L26 30 L42 46" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <circle cx="45" cy="30" r="4.5" fill="#f2a516"/>
+        </svg>
+        <div class="brand-text"><b>karsa</b><span>STUDIO</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#proyek">Portfolio</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><button class="lang-btn" id="langBtn" aria-label="Switch language">EN</button></li>
+        <li><a href="#kontak" class="nav-cta">Konsultasi Gratis</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Menerima proyek baru · Bulan ini</div>
+      <h1>Website yang lahir dari <span class="hl">niat membantu</span> bisnismu tumbuh.</h1>
+      <p>Karsa Studio membuat <strong>landing page</strong>, <strong>company profile</strong>, <strong>toko online</strong>, dan <strong>sistem web</strong> yang rapi, cepat di HP, dan bisa Anda kelola sendiri, untuk UMKM sampai perusahaan.</p>
+      <div class="hero-cta">
+        <a href="#kontak" class="btn btn-primary">Diskusi Proyek Gratis</a>
+        <a href="#proyek" class="btn btn-ghost">Lihat Portfolio</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>3+</b><span>Aplikasi web full-stack</span></div>
+        <div><b>100%</b><span>Responsif di HP</span></div>
+        <div><b>24 jam</b><span>Balasan & estimasi biaya</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LAYANAN -->
+  <section id="layanan" class="white">
+    <div class="container">
+      <div class="section-label">Layanan</div>
+      <h2 class="section-title">Apa yang bisa kami bantu</h2>
+      <p class="section-sub">Fokus kami adalah website yang membantu bisnis mendapatkan pelanggan, bukan sekadar terlihat bagus.</p>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon">🚀</div>
+          <h3>Landing Page</h3>
+          <p>Satu halaman yang fokus menjual satu produk, promo, atau event.</p>
+          <ul>
+            <li>Desain responsif (HP, tablet, laptop)</li>
+            <li>Tombol order langsung ke WhatsApp</li>
+            <li>Loading cepat & SEO dasar</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="icon">🏢</div>
+          <h3>Company Profile</h3>
+          <p>Website beberapa halaman untuk memperkenalkan bisnis secara profesional.</p>
+          <ul>
+            <li>Beranda, Tentang, Layanan, Kontak</li>
+            <li>Google Maps & formulir kontak</li>
+            <li>Panel admin untuk update sendiri</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="icon">🛒</div>
+          <h3>Toko Online & Sistem Web</h3>
+          <p>Butuh lebih dari sekadar profil? Toko online atau sistem internal sesuai alur kerja Anda.</p>
+          <ul>
+            <li>Katalog produk, keranjang & pesanan</li>
+            <li>Login dengan hak akses per peran</li>
+            <li>Dashboard & laporan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYEK -->
+  <section id="proyek">
+    <div class="container">
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Proyek pilihan</h2>
+      <p class="section-sub">Dari website organisasi dengan CMS, toko online dua bahasa, sampai platform manajemen keselamatan kerja. Silakan coba demo langsungnya.</p>
+      <div class="grid grid-3">
+
+        <div class="card">
+          <div class="project-thumb"><img src="img/kopi-senja.jpg" alt="Template website UMKM Kopi Senja"></div>
+          <span class="concept">Template demo · siap dipakai klien</span>
+          <h3>Kopi Senja: Website + Kasir UMKM</h3>
+          <p>Website kafe dengan <strong>animasi scroll 3D</strong>, keranjang ke WhatsApp, dua bahasa, plus <strong>aplikasi kasir</strong> dengan struk, rekap harian, dan layar pelanggan.</p>
+          <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">3D Scroll</span><span class="tag">POS Kasir</span><span class="tag">ID/EN</span></div>
+          <div class="project-links"><a href="demo/kopi-senja/" target="_blank" rel="noopener">Website →</a><a href="demo/kopi-senja/kasir.html" target="_blank" rel="noopener">Kasir →</a><a href="demo/kopi-senja/display.html" target="_blank" rel="noopener">Layar Pelanggan →</a></div>
+        </div>
+
+        <div class="card">
+          <div class="project-thumb"><img src="img/gpib-syaloom.jpg" alt="Website GPIB Syaloom Balikpapan"></div>
+          <span class="concept">Proyek konsep · diajukan, bukan website resmi</span>
+          <h3>Portal Digital Gereja: GPIB Syaloom</h3>
+          <p>Website organisasi dengan <strong>Admin CMS</strong>: pengurus bisa mengelola jadwal ibadah, warta, berita, kegiatan, live streaming, dan data sektor jemaat tanpa menyentuh kode.</p>
+          <div class="tags"><span class="tag">Next.js</span><span class="tag">Tailwind CSS</span><span class="tag">MongoDB</span><span class="tag">Admin CMS</span></div>
+          <div class="project-links"><a href="https://syaloom-digital.preview.emergentagent.com/" target="_blank" rel="noopener">Live Demo →</a></div>
+        </div>
+
+        <div class="card">
+          <div class="project-thumb"><img src="img/usedpanda.jpg" alt="UsedPanda marketplace"></div>
+          <h3>UsedPanda: Marketplace Preloved UAE</h3>
+          <p>Toko online untuk pasar Dubai dengan katalog, keranjang, wishlist, <strong>dua bahasa (Inggris/Arab)</strong>, panel admin pesanan, dan label pengiriman otomatis.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">FastAPI (Python)</span><span class="tag">MongoDB</span><span class="tag">JWT Auth</span></div>
+          <div class="project-links"><a href="https://used-shop-ae.preview.emergentagent.com/" target="_blank" rel="noopener">Live Demo →</a></div>
+        </div>
+
+        <div class="card">
+          <div class="project-thumb"><img src="img/safeops.jpg" alt="SafeOps HSE platform"></div>
+          <h3>SafeOps: Platform Manajemen K3</h3>
+          <p>Aplikasi web untuk tim keselamatan kerja: matriks risiko 5×5, laporan insiden, <strong>5 role dengan hak akses di server</strong>, audit trail, dan test otomatis.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">FastAPI (Python)</span><span class="tag">MongoDB</span><span class="tag">Pytest</span></div>
+          <div class="project-links"><a href="https://safeops-hse.preview.emergentagent.com/" target="_blank" rel="noopener">Live Demo →</a></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HARGA -->
+  <section id="harga" class="white">
+    <div class="container">
+      <div class="section-label">Harga</div>
+      <h2 class="section-title">Paket untuk UMKM</h2>
+      <p class="section-sub">Harga jelas di depan, sudah termasuk domain & hosting tahun pertama. Pilih yang sesuai, upgrade kapan saja.</p>
+      <p class="price-guide" id="priceGuide"></p>
+      <div class="grid grid-3">
+        <div class="card price-card">
+          <h3>Starter</h3>
+          <p>Landing page 1 halaman</p>
+          <div class="price">Rp 1,25 jt</div>
+          <ul>
+            <li>Desain responsif</li>
+            <li>Tombol WhatsApp & Google Maps</li>
+            <li>SEO dasar</li>
+            <li>Domain + hosting 1 tahun</li>
+            <li>2x revisi · selesai 3–5 hari</li>
+          </ul>
+          <a href="#kontak" class="btn btn-ghost">Pilih Starter</a>
+        </div>
+        <div class="card price-card featured">
+          <span class="ribbon">Paling diminati</span>
+          <h3>Bisnis</h3>
+          <p>Company profile hingga 5 halaman</p>
+          <div class="price">Rp 2,75 jt</div>
+          <ul>
+            <li>Semua fitur Starter</li>
+            <li>Hingga 5 halaman</li>
+            <li>Formulir kontak</li>
+            <li>3x revisi · selesai 7–10 hari</li>
+            <li>Dukungan gratis 2 bulan</li>
+          </ul>
+          <a href="#kontak" class="btn btn-primary">Pilih Bisnis</a>
+        </div>
+        <div class="card price-card">
+          <h3>Bisnis+</h3>
+          <p>Company profile + katalog + panel admin</p>
+          <div class="price">Rp 4,5 jt</div>
+          <ul>
+            <li>Semua fitur Bisnis</li>
+            <li><strong>Update produk & harga sendiri</strong></li>
+            <li>Order WhatsApp per produk</li>
+            <li>Setup Google Business</li>
+            <li>5x revisi · dukungan 3 bulan</li>
+          </ul>
+          <a href="#kontak" class="btn btn-ghost">Pilih Bisnis+</a>
+        </div>
+      </div>
+      <p class="price-note">Perusahaan, organisasi, atau butuh sistem khusus? Paket <b>Corporate mulai Rp 7,5 juta</b> · <a href="#kontak" style="color:#b67a00;font-weight:600;">minta penawaran →</a></p>
+    </div>
+  </section>
+
+  <!-- PROSES -->
+  <section class="navy">
+    <div class="container">
+      <div class="section-label">Cara Kerja</div>
+      <h2 class="section-title">Proses yang jelas, tanpa ribet</h2>
+      <p class="section-sub">Anda selalu tahu progres proyek dan bisa memberi masukan di setiap tahap.</p>
+      <div class="grid grid-4">
+        <div class="card"><div class="step-num">1</div><h3>Diskusi</h3><p>Kita bahas kebutuhan, target pelanggan, dan budget. Gratis.</p></div>
+        <div class="card"><div class="step-num">2</div><h3>Desain</h3><p>Kami kirim rancangan tampilan untuk Anda setujui dulu.</p></div>
+        <div class="card"><div class="step-num">3</div><h3>Pengerjaan</h3><p>Website dibangun, dengan update progres berkala.</p></div>
+        <div class="card"><div class="step-num">4</div><h3>Online & Dukungan</h3><p>Website dipublikasikan, plus revisi & bantuan setelah selesai.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILL -->
+  <section>
+    <div class="container">
+      <div class="section-label">Teknologi</div>
+      <h2 class="section-title">Dibangun dengan teknologi modern</h2>
+      <p class="section-sub">Kami memilih teknologi sesuai kebutuhan dan budget, dari website sederhana sampai aplikasi dengan database.</p>
+      <div class="grid grid-4">
+        <div class="card skill-group"><h4>Front-end</h4><div class="skill-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Vue</span><span>Tailwind</span></div></div>
+        <div class="card skill-group"><h4>Back-end</h4><div class="skill-list"><span>Python</span><span>FastAPI</span><span>Node.js</span><span>PHP</span><span>Laravel</span></div></div>
+        <div class="card skill-group"><h4>Database & CMS</h4><div class="skill-list"><span>MongoDB</span><span>MySQL</span><span>WordPress</span></div></div>
+        <div class="card skill-group"><h4>Tools</h4><div class="skill-list"><span>Git & GitHub</span><span>Figma</span><span>Vercel</span><span>AI tools</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang" class="white">
+    <div class="container about">
+      <div class="avatar"><img src="img/steven.jpg" alt="Steven, pendiri Karsa Studio"></div>
+      <div>
+        <div class="section-label">Tentang Karsa</div>
+        <h2 class="section-title">Cipta, rasa, <em>karsa</em>.</h2>
+        <p class="quote">Karsa berarti kehendak kuat untuk berbuat. Setiap website kami lahir dari niat yang sama: membantu bisnis Anda bertumbuh.</p>
+        <p>Karsa Studio didirikan oleh <strong>Steven</strong>, mahasiswa <strong>Institut Teknologi Kalimantan (ITK)</strong> yang fokus membangun website dan aplikasi web untuk bisnis. Kami terbiasa dengan stack modern seperti React, Next.js, dan FastAPI, serta memanfaatkan tools AI agar pengerjaan lebih cepat tanpa mengorbankan kualitas.</p>
+        <p>📍 Balikpapan, Indonesia · Melayani klien lokal & internasional · Respon cepat via WhatsApp & email</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak">
+    <div class="container">
+      <div class="contact-box">
+        <h2 class="section-title">Siap punya website untuk bisnis Anda?</h2>
+        <p>Ceritakan kebutuhan Anda. Konsultasi gratis, dan kami akan memberi estimasi biaya & waktu dalam 24 jam.</p>
+        <div class="contact-links">
+          <a class="btn btn-gold" href="https://wa.me/6281915767512?text=Halo%20Karsa%20Studio%2C%20saya%20tertarik%20membuat%20website" target="_blank" rel="noopener">Chat WhatsApp</a>
+          <a class="btn btn-ghost-light" href="mailto:tipen416@gmail.com">Email</a>
+          <a class="btn btn-ghost-light" href="https://github.com/tipen416" target="_blank" rel="noopener">GitHub</a>
+          <!-- Aktifkan setelah akun LinkedIn beres: <a class="btn btn-ghost-light" href="https://linkedin.com/in/USERNAME" target="_blank" rel="noopener">LinkedIn</a> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Karsa Studio · <span>Website yang membantu bisnis tumbuh</span></span>
+      <span>Dibuat oleh Steven</span>
+    </div>
+  </footer>
+
+  <script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  /* Dua bahasa: teks Indonesia ada di HTML, terjemahan Inggris di sini (kunci = isi asli elemen) */
+  const EN = {
+    "Layanan": "Services", "Harga": "Pricing", "Tentang": "About", "Konsultasi Gratis": "Free Consultation",
+    "Menerima proyek baru · Bulan ini": "Taking new projects · This month",
+    'Website yang lahir dari <span class="hl">niat membantu</span> bisnismu tumbuh.': 'Websites built with <span class="hl">one intention</span>: helping your business grow.',
+    "Karsa Studio membuat <strong>landing page</strong>, <strong>company profile</strong>, <strong>toko online</strong>, dan <strong>sistem web</strong> yang rapi, cepat di HP, dan bisa Anda kelola sendiri, untuk UMKM sampai perusahaan.": "Karsa Studio builds <strong>landing pages</strong>, <strong>company websites</strong>, <strong>online stores</strong> and <strong>web apps</strong> that are clean, fast on mobile and easy to manage yourself, for small businesses and companies worldwide.",
+    "Diskusi Proyek Gratis": "Discuss Your Project", "Lihat Portfolio": "See Our Work",
+    "Aplikasi web full-stack": "Full-stack web apps", "Responsif di HP": "Mobile responsive", "24 jam": "24 hrs", "Balasan & estimasi biaya": "Reply & quote",
+    "Apa yang bisa kami bantu": "How we can help",
+    "Fokus kami adalah website yang membantu bisnis mendapatkan pelanggan, bukan sekadar terlihat bagus.": "We build websites that bring you customers, not just ones that look nice.",
+    "Satu halaman yang fokus menjual satu produk, promo, atau event.": "A single page focused on selling one product, offer or event.",
+    "Desain responsif (HP, tablet, laptop)": "Responsive design (phone, tablet, laptop)", "Tombol order langsung ke WhatsApp": "Order buttons straight to WhatsApp", "Loading cepat & SEO dasar": "Fast loading & basic SEO",
+    "Company Profile": "Company Website", "Website beberapa halaman untuk memperkenalkan bisnis secara profesional.": "A multi-page website that presents your business professionally.",
+    "Beranda, Tentang, Layanan, Kontak": "Home, About, Services, Contact", "Google Maps & formulir kontak": "Google Maps & contact form", "Panel admin untuk update sendiri": "Admin panel to update it yourself",
+    "Toko Online & Sistem Web": "Online Stores & Web Apps", "Butuh lebih dari sekadar profil? Toko online atau sistem internal sesuai alur kerja Anda.": "Need more than a profile? An online store or internal system built around your workflow.",
+    "Katalog produk, keranjang & pesanan": "Product catalogue, cart & orders", "Login dengan hak akses per peran": "Role-based login & permissions", "Dashboard & laporan": "Dashboards & reports",
+    "Proyek pilihan": "Selected work",
+    "Dari website organisasi dengan CMS, toko online dua bahasa, sampai platform manajemen keselamatan kerja. Silakan coba demo langsungnya.": "From an organisation website with a CMS, to a bilingual online store and a workplace safety platform. Try the live demos.",
+    "Proyek konsep · diajukan, bukan website resmi": "Concept project · proposed, not the official website",
+    "Portal Digital Gereja: GPIB Syaloom": "Church Digital Portal: GPIB Syaloom",
+    "Website organisasi dengan <strong>Admin CMS</strong>: pengurus bisa mengelola jadwal ibadah, warta, berita, kegiatan, live streaming, dan data sektor jemaat tanpa menyentuh kode.": "An organisation website with an <strong>admin CMS</strong>: staff manage service schedules, news, events, live streams and member data without touching code.",
+    "UsedPanda: Marketplace Preloved UAE": "UsedPanda: UAE Preloved Marketplace",
+    "Toko online untuk pasar Dubai dengan katalog, keranjang, wishlist, <strong>dua bahasa (Inggris/Arab)</strong>, panel admin pesanan, dan label pengiriman otomatis.": "An online store for the Dubai market with catalogue, cart, wishlist, <strong>English/Arabic</strong>, an order admin panel and automatic shipping labels.",
+    "SafeOps: Platform Manajemen K3": "SafeOps: Health & Safety Platform",
+    "Aplikasi web untuk tim keselamatan kerja: matriks risiko 5×5, laporan insiden, <strong>5 role dengan hak akses di server</strong>, audit trail, dan test otomatis.": "A web app for HSE teams: 5×5 risk matrix, incident reports, <strong>5 server-enforced roles</strong>, audit trail and automated tests.",
+    "Template demo · siap dipakai klien": "Template demo · ready for clients", "Kopi Senja: Website + Kasir UMKM": "Kopi Senja: Website + Point of Sale",
+    "Website kafe dengan <strong>animasi scroll 3D</strong>, keranjang ke WhatsApp, dua bahasa, plus <strong>aplikasi kasir</strong> dengan struk, rekap harian, dan layar pelanggan.": "A café website with <strong>3D scroll animation</strong>, cart-to-WhatsApp ordering and two languages, plus a <strong>point-of-sale app</strong> with receipts, daily reports and a customer-facing display.",
+    "Kasir →": "POS →", "Layar Pelanggan →": "Customer Display →",
+    "Paket untuk UMKM": "Packages that grow with you",
+    "Harga jelas di depan, sudah termasuk domain & hosting tahun pertama. Pilih yang sesuai, upgrade kapan saja.": "Every project is quoted individually. Tell us your goals and budget, and we'll shape a package that fits.",
+    "Landing page 1 halaman": "1-page landing page", "Rp 1,25 jt": "{{199}}",
+    "Desain responsif": "Responsive design", "Tombol WhatsApp & Google Maps": "WhatsApp button & Google Maps", "SEO dasar": "Basic SEO", "Domain + hosting 1 tahun": "Domain + hosting for 1 year", "2x revisi · selesai 3–5 hari": "2 revisions · done in 3–5 days",
+    "Pilih Starter": "Get a quote", "Paling diminati": "Most popular", "Bisnis": "Business", "Company profile hingga 5 halaman": "Company website, up to 5 pages", "Rp 2,75 jt": "{{399}}",
+    "Semua fitur Starter": "Everything in Starter", "Hingga 5 halaman": "Up to 5 pages", "Formulir kontak": "Contact form", "3x revisi · selesai 7–10 hari": "3 revisions · done in 7–10 days", "Dukungan gratis 2 bulan": "2 months free support",
+    "Pilih Bisnis": "Get a quote", "Bisnis+": "Business+", "Company profile + katalog + panel admin": "Company site + catalogue + admin panel", "Rp 4,5 jt": "{{699}}",
+    "Semua fitur Bisnis": "Everything in Business", "<strong>Update produk & harga sendiri</strong>": "<strong>Update products & prices yourself</strong>", "Order WhatsApp per produk": "WhatsApp order per product", "Setup Google Business": "Google Business setup", "5x revisi · dukungan 3 bulan": "5 revisions · 3 months support",
+    "Pilih Bisnis+": "Get a quote",
+    'Perusahaan, organisasi, atau butuh sistem khusus? Paket <b>Corporate mulai Rp 7,5 juta</b> · <a href="#kontak" style="color:#b67a00;font-weight:600;">minta penawaran →</a>': 'Company, organisation or custom system? <b>Custom quote, built around your scope</b> · <a href="#kontak" style="color:#b67a00;font-weight:600;">let\'s talk →</a>',
+    "Cara Kerja": "How We Work", "Proses yang jelas, tanpa ribet": "A clear, simple process",
+    "Anda selalu tahu progres proyek dan bisa memberi masukan di setiap tahap.": "You always know where the project stands and can give feedback at every step.",
+    "Diskusi": "Discuss", "Kita bahas kebutuhan, target pelanggan, dan budget. Gratis.": "We talk through your needs, customers and budget. Free.",
+    "Desain": "Design", "Kami kirim rancangan tampilan untuk Anda setujui dulu.": "We send a design for your approval first.",
+    "Pengerjaan": "Build", "Website dibangun, dengan update progres berkala.": "We build the site and keep you updated.",
+    "Online & Dukungan": "Launch & Support", "Website dipublikasikan, plus revisi & bantuan setelah selesai.": "Your site goes live, with revisions and support afterwards.",
+    "Teknologi": "Technology", "Dibangun dengan teknologi modern": "Built with modern technology",
+    "Kami memilih teknologi sesuai kebutuhan dan budget, dari website sederhana sampai aplikasi dengan database.": "We choose the right stack for your needs and budget, from simple sites to database-driven apps.",
+    "Tentang Karsa": "About Karsa", "Cipta, rasa, <em>karsa</em>.": "Create, feel, <em>karsa</em>.",
+    "Karsa berarti kehendak kuat untuk berbuat. Setiap website kami lahir dari niat yang sama: membantu bisnis Anda bertumbuh.": "<em>Karsa</em> is Indonesian for a strong will to act. Every website we build comes from the same intention: helping your business grow.",
+    "Karsa Studio didirikan oleh <strong>Steven</strong>, mahasiswa <strong>Institut Teknologi Kalimantan (ITK)</strong> yang fokus membangun website dan aplikasi web untuk bisnis. Kami terbiasa dengan stack modern seperti React, Next.js, dan FastAPI, serta memanfaatkan tools AI agar pengerjaan lebih cepat tanpa mengorbankan kualitas.": "Karsa Studio was founded by <strong>Steven</strong>, a student at <strong>Institut Teknologi Kalimantan (ITK)</strong>, Indonesia, who builds websites and web apps for businesses. We work with modern stacks like React, Next.js and FastAPI, and use AI tools to deliver faster without cutting corners on quality.",
+    "📍 Balikpapan, Indonesia · Melayani klien lokal & internasional · Respon cepat via WhatsApp & email": "📍 Balikpapan, Indonesia (GMT+8) · Serving local & international clients · Quick replies on WhatsApp & email",
+    "Siap punya website untuk bisnis Anda?": "Ready for a website that works for your business?",
+    "Ceritakan kebutuhan Anda. Konsultasi gratis, dan kami akan memberi estimasi biaya & waktu dalam 24 jam.": "Tell us what you need. The consultation is free, and you'll get a cost & timeline estimate within 24 hours.",
+    "Dibuat oleh Steven": "Made by Steven", "Website yang membantu bisnis tumbuh": "Websites that help businesses grow"
+  };
+  const nodes = [...document.querySelectorAll("h1,h2,h3,h4,p,li,a,span,div,button,b")].filter(el => EN[key(el)] !== undefined);
+  function key(el) { return el.innerHTML.trim().replace(/&amp;/g, "&"); }
+  nodes.forEach(el => { el.dataset.key = key(el); el.dataset.orig = el.innerHTML; });
+  const waBtn = document.querySelector('a[href*="wa.me"]'), waId = waBtn.href;
+  const waEn = waId.split("?")[0] + "?text=" + encodeURIComponent("Hi Karsa Studio, I'm interested in building a website");
+  /* Harga internasional: petunjuk "mulai sekitar" dalam mata uang lokal pengunjung, ruang untuk negosiasi */
+  const RATES = { USD: 1, AUD: 1.55, SGD: 1.32, MYR: 4.3, AED: 3.67, GBP: 0.78, EUR: 0.9, CAD: 1.38, NZD: 1.7, JPY: 150, HKD: 7.8, PHP: 58, SAR: 3.75, QAR: 3.64 };
+  const TZ = { "Australia/": "AUD", "Asia/Singapore": "SGD", "Asia/Kuala_Lumpur": "MYR", "Asia/Kuching": "MYR", "Asia/Dubai": "AED", "Europe/London": "GBP", "Europe/": "EUR",
+    "America/Toronto": "CAD", "America/Vancouver": "CAD", "Pacific/Auckland": "NZD", "Asia/Tokyo": "JPY", "Asia/Hong_Kong": "HKD", "Asia/Manila": "PHP", "Asia/Riyadh": "SAR", "Asia/Qatar": "QAR" };
+  function currency() {
+    const q = (new URLSearchParams(location.search).get("cur") || "").toUpperCase();
+    if (RATES[q]) return q;
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    const hit = Object.keys(TZ).find((k) => tz.startsWith(k));
+    return hit ? TZ[hit] : "USD";
+  }
+  function localPrice(usd) {
+    const cur = currency(), v = usd * RATES[cur];
+    const step = Math.pow(10, Math.max(Math.floor(Math.log10(v)) - 1, 0));
+    const n = Math.round(v / step) * step;
+    return "from ~" + new Intl.NumberFormat("en", { style: "currency", currency: cur, maximumFractionDigits: 0, currencyDisplay: "narrowSymbol" }).format(n) + (cur === "USD" ? "" : " " + cur);
+  }
+  const fillPrice = (s) => s.replace(/\{\{(\d+)\}\}/g, (_, u) => localPrice(+u));
+  document.getElementById("priceGuide").textContent = "Starting guide only, shown in your local currency. Final price depends on scope, and we're happy to work with your budget.";
+
+  function setLang(l) {
+    document.documentElement.lang = l;
+    nodes.forEach(el => { el.innerHTML = l === "en" ? fillPrice(EN[el.dataset.key]) : el.dataset.orig; });
+    document.getElementById("langBtn").textContent = l === "en" ? "ID" : "EN";
+    waBtn.href = l === "en" ? waEn : waId;
+    document.title = l === "en" ? "Karsa Studio | Web Design & Development" : "Karsa Studio | Jasa Website untuk UMKM & Bisnis";
+    localStorage.setItem("lang", l);
+  }
+  document.getElementById("langBtn").addEventListener("click", () => setLang(document.documentElement.lang === "en" ? "id" : "en"));
+  const saved = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language.startsWith("id") ? "id" : "en");
+  if (saved === "en") setLang("en");
+</script>
+</body>
+</html>

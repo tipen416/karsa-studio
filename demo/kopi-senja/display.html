@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layar Pelanggan | Kopi Senja</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="pos.css" />
+</head>
+<body class="display">
+  <button class="fs-btn" id="fsBtn" title="Layar penuh">⛶</button>
+
+  <!-- Idle: promo & produk unggulan -->
+  <section class="d-screen d-idle show" id="idle">
+    <div class="d-word" id="idleWord"></div>
+    <div class="d-idle-inner">
+      <div class="d-cup" id="idleCup"></div>
+      <div>
+        <p class="d-eyebrow" id="idleBiz"></p>
+        <h1 id="idleName"></h1>
+        <p class="d-price" id="idlePrice"></p>
+        <p class="d-promo" id="promo"></p>
+      </div>
+    </div>
+    <p class="d-welcome" id="welcome"></p>
+  </section>
+
+  <!-- Pesanan berjalan -->
+  <section class="d-screen d-order" id="order">
+    <div class="d-list">
+      <h2 id="orderTitle"></h2>
+      <div id="dLines"></div>
+    </div>
+    <div class="d-side">
+      <div class="d-rows" id="dRows"></div>
+      <div class="d-total"><span id="totalLbl"></span><b id="dTotal"></b></div>
+      <div class="d-pay" id="dPay" hidden>
+        <p id="payMsg"></p>
+        <div class="d-qris" id="dQris"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selesai -->
+  <section class="d-screen d-done" id="done">
+    <div class="d-check">✓</div>
+    <h1 id="thanks"></h1>
+    <p id="changeMsg"></p>
+    <p class="d-wifi" id="wifi"></p>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="pos-common.js"></script>
+  <script>
+  (function () {
+    const { S, L, rupiah, subscribe } = POS;
+    const $ = (id) => document.getElementById(id);
+    let lang = "id", idleIdx = 0, doneTimer;
+    const T = {
+      id: { welcome: "Selamat datang! Silakan pesan di kasir 😊", order: "Pesanan Anda", total: "Total", subtotal: "Subtotal", discount: "Diskon", service: "Service", tax: "Pajak",
+        pay_cash: "Silakan bayar di kasir", pay_qris: "Scan QRIS untuk membayar", pay_transfer: "Silakan transfer sesuai total", pay_ewallet: "Bayar dengan e-wallet",
+        thanks: "Terima kasih!", change: "Kembalian Anda", qris_ph: "QRIS toko ditampilkan di sini" },
+      en: { welcome: "Welcome! Please order at the counter 😊", order: "Your order", total: "Total", subtotal: "Subtotal", discount: "Discount", service: "Service", tax: "Tax",
+        pay_cash: "Please pay at the counter", pay_qris: "Scan the QRIS code to pay", pay_transfer: "Please transfer the total amount", pay_ewallet: "Pay with your e-wallet",
+        thanks: "Thank you!", change: "Your change", qris_ph: "Store QRIS shown here" }
+    };
+    const t = (k) => T[lang][k];
+    const r = document.documentElement.style;
+    r.setProperty("--primary", S.theme.primary); r.setProperty("--accent", S.theme.accent); r.setProperty("--cream", S.theme.cream);
+
+    function cup(c, l) {
+      return `<svg viewBox="0 0 200 280"><path d="M40 70 L160 70 L146 262 Q145 272 134 272 L66 272 Q55 272 54 262 Z" fill="${c}"/>
+        <path d="M44 120 L156 120 L150 205 L50 205 Z" fill="${l}"/><text x="100" y="170" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="22" fill="${c}">${S.business.name.split(" ").pop().toUpperCase()}</text>
+        <rect x="30" y="50" width="140" height="24" rx="8" fill="#f4ede4"/><path d="M48 50 Q50 30 70 28 L130 28 Q150 30 152 50 Z" fill="#ece2d6"/></svg>`;
+    }
+    function show(id) { document.querySelectorAll(".d-screen").forEach((s) => s.classList.toggle("show", s.id === id)); }
+
+    function renderIdle() {
+      const s = S.showcase[idleIdx % S.showcase.length];
+      $("idleWord").textContent = s.word; $("idleWord").style.color = s.cup;
+      $("idleCup").innerHTML = cup(s.cup, s.label);
+      $("idleBiz").textContent = `${S.business.name} · ${S.business.city}`;
+      $("idleName").textContent = L(s.name);
+      $("idlePrice").textContent = rupiah(s.price);
+      $("promo").textContent = L(S.pos.promo);
+      $("welcome").textContent = t("welcome");
+      const inner = document.querySelector(".d-idle-inner"); inner.classList.remove("swap"); void inner.offsetWidth; inner.classList.add("swap");
+    }
+    setInterval(() => { idleIdx++; if ($("idle").classList.contains("show")) renderIdle(); }, 5000);
+
+    function render(st) {
+      lang = st.lang || "id"; localStorage.setItem("pos_lang", lang);
+      document.documentElement.lang = lang;
+      clearTimeout(doneTimer);
+      if (st.stage === "done") {
+        $("thanks").textContent = t("thanks");
+        $("changeMsg").textContent = st.method === "cash" && st.change > 0 ? `${t("change")}: ${rupiah(st.change)}` : L(S.pos.receiptFooter);
+        $("wifi").textContent = S.pos.wifi ? `WiFi: ${S.pos.wifi}` : "";
+        show("done");
+        doneTimer = setTimeout(() => { renderIdle(); show("idle"); }, 8000);
+        return;
+      }
+      if (!st.lines || !st.lines.length) { renderIdle(); show("idle"); return; }
+      $("orderTitle").textContent = t("order");
+      $("dLines").innerHTML = st.lines.map((l) => `<div class="d-line"><span class="q">${l.qty}×</span><span class="n">${L(l.name)}</span><b>${rupiah(l.price * l.qty)}</b></div>`).join("");
+      const tt = st.totals;
+      $("dRows").innerHTML = [[t("subtotal"), tt.sub], tt.disc ? [t("discount"), -tt.disc] : null, tt.service ? [t("service"), tt.service] : null, tt.tax ? [t("tax"), tt.tax] : null]
+        .filter(Boolean).map(([a, b]) => `<div><span>${a}</span><span>${b < 0 ? "− " + rupiah(-b) : rupiah(b)}</span></div>`).join("");
+      $("totalLbl").textContent = t("total");
+      $("dTotal").textContent = rupiah(tt.total);
+      const paying = st.stage === "pay";
+      $("dPay").hidden = !paying;
+      if (paying) {
+        $("payMsg").textContent = t("pay_" + st.method);
+        $("dQris").innerHTML = st.method === "qris" ? (S.pos.qrisImage ? `<img src="${S.pos.qrisImage}" alt="QRIS">` : `<div class="qris-ph">▦<small>${t("qris_ph")}</small></div>`) : "";
+      }
+      show("order");
+    }
+
+    $("fsBtn").addEventListener("click", () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+    renderIdle();
+    subscribe(render);
+  })();
+  </script>
+</body>
+</html>
