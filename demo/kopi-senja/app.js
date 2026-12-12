@@ -2,7 +2,7 @@
 (function () {
   const S = window.SITE;
   const $ = (id) => document.getElementById(id);
-  let lang = localStorage.getItem("lang") || ((navigator.language || "id").startsWith("id") ? "id" : "en");
+  let lang = localStorage.getItem("lang") || ((/^Asia\/(Jakarta|Pontianak|Makassar|Jayapura)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "") || (navigator.language || "").startsWith("id")) ? "id" : "en");
   let cart = JSON.parse(localStorage.getItem("cart_" + S.business.name) || "[]");
   let orderType = "pickup";
 

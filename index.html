@@ -512,7 +512,7 @@
     localStorage.setItem("lang", l);
   }
   document.getElementById("langBtn").addEventListener("click", () => setLang(document.documentElement.lang === "en" ? "id" : "en"));
-  const saved = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || (navigator.language.startsWith("id") ? "id" : "en");
+  const saved = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang") || ((/^Asia\/(Jakarta|Pontianak|Makassar|Jayapura)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "") || (navigator.language || "").startsWith("id")) ? "id" : "en");
   if (saved === "en") setLang("en");
 </script>
 </body>
