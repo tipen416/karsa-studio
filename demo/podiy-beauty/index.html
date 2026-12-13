@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Podiy Beauty Studio | Balikpapan</title>
+  <meta name="description" content="Pilih perawatan, tentukan tanggal dan jam, kirim lewat WhatsApp. Selesai." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#3d1f2e" />
+  <meta property="og:title" content="Podiy Beauty Studio | Balikpapan" />
+  <meta property="og:description" content="Pilih perawatan, tentukan tanggal dan jam, kirim lewat WhatsApp. Selesai." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <a href="#" class="logo" id="logo"></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#story" data-i18n="nav_story"></a>
+      <a href="#menu" data-i18n="nav_menu"></a>
+      <a href="#about" data-i18n="nav_about"></a>
+      <a href="#visit" data-i18n="nav_visit"></a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang" id="langBtn" aria-label="Ganti bahasa / Switch language">EN</button>
+      <button class="cart-btn" id="cartBtn" aria-label="Keranjang">
+        <svg id="cartIcon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg-word" id="heroWord"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow" id="heroCity"></p>
+        <h1 id="heroTagline"></h1>
+        <p class="hero-sub" id="heroSub"></p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn btn-accent" data-i18n="cta_menu"></a>
+          <a href="#" class="btn btn-ghost" id="heroWa" target="_blank" rel="noopener" data-i18n="cta_wa"></a>
+        </div>
+        <div class="hero-rating" id="heroRating"></div>
+      </div>
+      <div class="hero-cup floaty" id="heroCup"></div>
+    </div>
+    <div class="scroll-hint"><span data-i18n="scroll"></span><i></i></div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-sticky">
+      <div class="story-word" id="storyWord"></div>
+      <div class="story-stage" id="storyStage">
+        <div class="story-cup" id="storyCup"></div>
+        <div class="bean b1"></div><div class="bean b2"></div><div class="bean b3"></div>
+      </div>
+      <div class="story-info">
+        <p class="story-index" id="storyIndex"></p>
+        <h2 id="storyName"></h2>
+        <p id="storyDesc"></p>
+        <div class="story-buy">
+          <span class="story-price" id="storyPrice"></span>
+          <button class="btn btn-accent" id="storyAdd" data-i18n="add"></button>
+        </div>
+      </div>
+      <div class="story-dots" id="storyDots"></div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="container">
+      <p class="eyebrow" data-i18n="menu_eyebrow"></p>
+      <h2 class="section-title" data-i18n="menu_title"></h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="productGrid"></div>
+      <p class="menu-note" id="menuNote"></p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-visual"><div class="about-cup" id="aboutCup"></div></div>
+      <div>
+        <p class="eyebrow" data-i18n="about_eyebrow"></p>
+        <h2 class="section-title" data-i18n="about_title"></h2>
+        <p class="muted" data-i18n="about_text"></p>
+        <div class="stats" id="stats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testi" id="reviews">
+    <div class="container">
+      <p class="eyebrow" data-i18n="testi_eyebrow"></p>
+      <h2 class="section-title" data-i18n="testi_title"></h2>
+      <div class="review-wrap">
+        <div class="review-score" id="reviewScore"></div>
+        <div class="testi-grid" id="highlights"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="container visit-grid">
+      <div>
+        <p class="eyebrow" data-i18n="visit_eyebrow"></p>
+        <h2 class="section-title" data-i18n="visit_title"></h2>
+        <p class="muted" id="address"></p>
+        <ul class="hours" id="hours"></ul>
+        <div class="hero-cta">
+          <a href="#" class="btn btn-accent" id="visitWa" target="_blank" rel="noopener" data-i18n="cta_wa"></a>
+          <a href="#" class="btn btn-ghost-dark" id="visitMaps" target="_blank" rel="noopener" data-i18n="open_maps"></a>
+          <a href="#" class="btn btn-ghost-dark" id="visitIg" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <iframe class="map" id="map" loading="lazy" title="Google Maps" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span id="copyright"></span>
+    <a id="credit" target="_blank" rel="noopener"></a>
+    <p class="demo-note" id="demoNote" hidden></p>
+  </footer>
+
+  <button class="demo-pill" id="demoPill" hidden></button>
+
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>
+  </a>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Keranjang">
+    <div class="drawer-head">
+      <h3 data-i18n="cart_title"></h3>
+      <button class="icon-btn" id="closeCart" aria-label="Tutup">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <label><span data-i18n="f_name"></span><input id="custName" autocomplete="name" /></label>
+      <div class="seg" id="orderType">
+        <button data-type="pickup" class="active" data-i18n="pickup"></button>
+        <button data-type="delivery" data-i18n="delivery"></button>
+      </div>
+      <label id="addrWrap" hidden><span data-i18n="f_addr"></span><input id="custAddr" autocomplete="street-address" /></label>
+      <div class="two" id="bookWrap" hidden>
+        <label><span data-i18n="f_date"></span><input type="date" id="bookDate" /></label>
+        <label><span data-i18n="f_time"></span><input type="time" id="bookTime" step="1800" /></label>
+      </div>
+      <label><span data-i18n="f_note"></span><input id="custNote" /></label>
+      <div class="total" id="totalRow"><span data-i18n="total"></span><b id="cartTotal"></b></div>
+      <button class="btn btn-accent full" id="checkout" data-i18n="checkout"></button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
